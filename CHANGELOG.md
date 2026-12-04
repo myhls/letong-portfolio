@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9.0 - 2026-12-04
+
+- Added a new Game Concept Archive with ten complete game design documents.
+- Added a collection index and ten standalone project detail pages.
+- Preserved each project's design goals, core loop, systems, balance, production and risk sections.
+- Added six real screenshots from the playable visual-novel project.
+- Added a featured collection entry on the main Projects view.
+
 ## v0.8.1 - 2026-11-14
 
 - Replaced the warm-white and teal palette with a charcoal, warm-white and crimson visual system.

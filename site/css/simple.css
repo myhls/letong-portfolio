@@ -414,6 +414,68 @@ body {
   line-height: 1.8;
 }
 
+.concept-collection-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(360px, 1.18fr);
+  gap: 46px;
+  align-items: center;
+  margin: 34px 0 42px;
+  border-top: 1px solid var(--simple-line-dark);
+  border-bottom: 1px solid var(--simple-line-dark);
+  padding: 28px 0;
+}
+
+.concept-collection-copy > span {
+  color: var(--simple-coral);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+
+.concept-collection-copy h3 {
+  margin: 14px 0 12px;
+  color: var(--simple-ink);
+  font-family: var(--simple-display);
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.concept-collection-copy p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--simple-ink-soft);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.concept-collection-copy strong {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--simple-coral);
+  padding-bottom: 4px;
+  color: var(--simple-ink);
+  font-size: 11px;
+}
+
+.concept-collection-entry:hover .concept-collection-copy h3,
+.concept-collection-entry:hover .concept-collection-copy strong {
+  color: var(--simple-coral);
+}
+
+.concept-collection-visual {
+  border: 1px solid var(--simple-line-dark);
+  background: var(--simple-white);
+}
+
+.concept-collection-visual img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  object-fit: cover;
+}
+
 .quest-filters {
   gap: 22px;
   margin-bottom: 36px;
@@ -1124,6 +1186,15 @@ body {
     gap: 16px;
   }
 
+  .concept-collection-entry {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .concept-collection-copy h3 {
+    font-size: 30px;
+  }
+
   .project-grid,
   .app-view[data-view="projects"] .project-grid {
     grid-template-columns: 1fr;
@@ -1232,6 +1303,15 @@ body {
   .projects-section,
   .app-view[data-view="projects"] {
     padding-top: 35px;
+  }
+
+  .concept-collection-entry {
+    margin: 28px 0 34px;
+    padding: 24px 0;
+  }
+
+  .concept-collection-copy h3 {
+    font-size: 26px;
   }
 
   .project-grid,

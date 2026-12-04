@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="《饥灯》是一款以资源转换、路径记忆和不可逆身体代价为核心的像素生存恐怖游戏。玩家在封闭地下设施中寻找出口，灯火既能照亮道路，也会吸引依赖光和声音的生物。本策划案说明游戏的循环、威胁、资源与死亡记忆设计，并给出可执行的调优范围。" />
+    <meta name="theme-color" content="#0d0d0e" />
+    <title>饥灯｜游戏概念档案｜1111号</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../css/styles.css?v=0.9.0" />
+    <link rel="stylesheet" href="../../css/simple.css?v=0.9.0" />
+    <link rel="stylesheet" href="../../css/shengqu.css?v=0.9.0" />
+  </head>
+  <body class="concept-page concept-detail-page">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="concept-header">
+      <div class="concept-header-inner">
+        <a class="concept-brand" href="../../index.html#home" aria-label="1111号个人主页">
+          <span class="concept-brand-mark" aria-hidden="true">11</span>
+          <span>
+            <strong>1111号</strong>
+            <small>GAME CONCEPT ARCHIVE</small>
+          </span>
+        </a>
+        <nav class="concept-nav" aria-label="游戏概念档案导航">
+          <a href="../../index.html#projects">全部项目</a>
+          <a href="./index.html">概念档案</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="concept-detail-main concept-shell">
+  <nav class="concept-breadcrumb" aria-label="面包屑">
+    <a href="./index.html">10 款游戏概念档案</a>
+    <span>/</span>
+    <span>01</span>
+  </nav>
+
+  <header class="concept-detail-hero">
+    <div class="concept-detail-copy">
+      <p class="concept-kicker">01 / FAMISHED LANTERN</p>
+      <h1>饥灯</h1>
+      <p class="concept-detail-tagline">提着一盏不断消耗身体资源的灯，在只能向下的封闭空间里寻找出口。</p>
+      <p class="concept-detail-summary">《饥灯》是一款以资源转换、路径记忆和不可逆身体代价为核心的像素生存恐怖游戏。玩家在封闭地下设施中寻找出口，灯火既能照亮道路，也会吸引依赖光和声音的生物。本策划案说明游戏的循环、威胁、资源与死亡记忆设计，并给出可执行的调优范围。</p>
+      <div class="concept-tags">
+        <span>生存恐怖</span><span>资源管理</span><span>灯火系统</span><span>死亡记忆</span>
+      </div>
+    </div>
+    <aside class="concept-detail-meta" aria-label="项目信息">
+      <span>PROJECT FILE</span>
+      <dl>
+        <div><dt>类型</dt><dd>像素生存恐怖 / 地下探索</dd></div>
+        <div><dt>平台</dt><dd>Web 浏览器，横屏</dd></div>
+        <div><dt>体验</dt><dd>单轮 8-15 分钟</dd></div>
+        <div><dt>状态</dt><dd>可玩版本，中英双语</dd></div>
+        <div><dt>职责</dt><dd>游戏概念 / 系统与内容策划</dd></div>
+      </dl>
+    </aside>
+  </header>
+
+  
+
+  <div class="concept-content-layout">
+    <article class="concept-article">
+      <section class="concept-section">
+        <div class="concept-section-heading">
+          <span>01</span>
+          <h2>项目定位</h2>
+        </div>
+        <p>游戏的压力来自选择而不是操作速度。玩家每次点灯、包扎、进食或打开一扇门，都要放弃另一种生存可能。没有一种资源拥有单一用途，布片既能处理伤口，也能延长灯火；口粮既能维持体力，也能引开依赖食物的生物。</p>
+<p>死亡会结束本轮身体，却不会清空玩家对空间的认知。房间位置、危险规则和已经确认的捷径会跨轮保留，身体损伤和损耗则留在本轮。这个差异让重试同时包含“我知道了”和“我又失去了什么”两种感受。</p>
+      </section>
+<section class="concept-section">
+        <div class="concept-section-heading">
+          <span>02</span>
+          <h2>玩家体验</h2>
+        </div>
+        <p>目标体验是让玩家在低照度环境中持续读取状态，并为下一步作出可解释的取舍。气氛依靠声音、资源告急和空间封闭感建立，不依赖高频惊吓。</p>
+<ul><li>让灯火同时承担导航、威慑和风险放大三种功能，保证点灯不是默认正确答案。</li><li>让资源在医疗、照明和逃脱用途之间重叠，迫使玩家在短期生存与长期探索间选边。</li><li>把死亡后的知识继承做成稳定反馈，使失败产生新的路线判断，而不是单纯重复路线。</li></ul>
+<h3>设计边界</h3>
+<ul><li>不设计复杂的物品合成树。玩家的主要决策应集中在有限资源如何分配。</li><li>不以正面战斗和数值成长为主要爽点。攻击只是拖延或换取通道的手段。</li></ul>
+      </section>
+<section class="concept-section">
+        <div class="concept-section-heading">
+          <span>03</span>
+          <h2>世界观与叙事</h2>
+        </div>
+        <p>玩家在一座废弃地下礼拜堂醒来，身边只有一只油囊和一只快要熄灭的灯。向外的门已经封死，唯一的路径继续向下，经过宿舍、配给柜、档案室、泄水阀与守门闸。</p>
+<p>设施中的生物分别响应光、声音和食物。守门人不索名字，只索一只左手；听灯者追随火焰；拾骨者先认口粮。玩家通过旧公告、索引卡和尸体留下的物件拼出规则，并决定哪些真相值得带进下一轮。</p>
+      </section>
+<section class="concept-section">
+        <div class="concept-section-heading">
+          <span>04</span>
+          <h2>核心循环</h2>
+        </div>
+        <p>单轮循环围绕一次房间推进展开。玩家的信息越完整，资源支出越可控；但路线本身仍会要求不可逆牺牲。</p>
+<div class="concept-table-wrap">
+  <table>
+    <thead>
+      <tr><th>阶段</th><th>玩家行为</th><th>系统反馈</th><th>设计目的</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>观察</td><td>读取房间描述、物品、声音与地面痕迹</td><td>显示可观察物、状态变化和风险提示</td><td>先建立信息，再决定是否消耗资源</td></tr>
+      <tr><td>取舍</td><td>选择点灯、进食、包扎、调查或绕路</td><td>扣除油、口粮、布片、生命或惊惧</td><td>在不同生存资源之间做交换</td></tr>
+      <tr><td>接触威胁</td><td>投喂、熄灯、战斗或支付身体代价</td><td>敌人改变状态，房间或通道开放</td><td>用资源换取路线，而非清除所有威胁</td></tr>
+      <tr><td>记忆与重试</td><td>记录捷径和已确认规则</td><td>死亡后保留知识，清空本轮身体状态</td><td>让下一次尝试形成更明确的策略</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>当玩家能够在进入房间前预判主要风险，循环就从试探转为规划。出口应奖励对规则的理解，而不是奖励最长的单轮生存时间。</p>
+      </section>
+
+      <section class="concept-deep-dive">
+              <div class="concept-deep-heading">
+                <span>FULL DESIGN FILE</span>
+                <h2>系统与制作细节</h2>
+                <p>以下内容保留完整策划案中的系统规则、数值、界面、验收与风险说明，可按需展开阅读。</p>
+              </div>
+              <details class="concept-details">
+                <summary>
+                  <span>05 系统与规则</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>系统规则需要让每个状态都能通过画面和文字被识别，避免玩家把失败完全归因于黑暗。下表定义核心系统与玩家判断。</p>
+<div class="concept-table-wrap">
+  <table>
+    <thead>
+      <tr><th>系统</th><th>输入与动作</th><th>规则和状态变化</th><th>玩家判断</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>灯火与照明</td><td>点灯、熄灯、更换灯芯</td><td>灯油下降；照亮道路；部分生物靠近</td><td>现在是否值得承担被发现的代价</td></tr>
+      <tr><td>身体状态</td><td>进食、包扎、进入危险房间</td><td>生命、惊惧、饥饿变化；创伤持续</td><td>先处理眼前危险，还是保留医疗资源</td></tr>
+      <tr><td>敌人规则</td><td>接近、投喂、战斗、熄灯</td><td>不同敌人分别响应食物、火焰或声音</td><td>识别敌人类型并选择低成本解法</td></tr>
+      <tr><td>资源复用</td><td>布片、口粮、油囊、物品交换</td><td>同一资源可以服务多个系统</td><td>为哪个系统承担短缺</td></tr>
+      <tr><td>死亡记忆</td><td>探索、记录、死亡重开</td><td>房间和规则保留，身体和消耗重置</td><td>把失败转化为路线知识</td></tr>
+    </tbody>
+  </table>
+</div>
+                </div>
+              </details>
+<details class="concept-details">
+                <summary>
+                  <span>06 内容结构</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>内容按“教学、资源、规则、支付”四段推进。每个区域只引入一个新风险，并要求玩家把上一区域学到的规则与现实资源压力组合。</p>
+<div class="concept-table-wrap">
+  <table>
+    <thead>
+      <tr><th>内容块</th><th>规模或范围</th><th>节奏作用</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>礼拜堂与起始走廊</td><td>教学与第一盏灯</td><td>建立黑暗、观察和灯火吸引关系</td></tr>
+      <tr><td>宿舍与配给柜</td><td>食物、布片、睡眠</td><td>让医疗与照明争夺同一资源</td></tr>
+      <tr><td>泄水阀与档案室</td><td>规则拼合、听觉威胁</td><td>要求玩家通过记忆和声音判断路线</td></tr>
+      <tr><td>守门闸与出口</td><td>身体支付、最终库存检查</td><td>把前面积累的选择集中结算</td></tr>
+    </tbody>
+  </table>
+</div>
+                </div>
+              </details>
+<details class="concept-details">
+                <summary>
+                  <span>07 数值与平衡</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>首轮调优需要保证玩家在死亡前能看见至少一次风险来源，并拥有一次可逆或低成本的试探。以下数值用于策划案基准，可在实际版本中根据试玩调整。</p>
+<div class="concept-table-wrap">
+  <table>
+    <thead>
+      <tr><th>变量</th><th>基准值</th><th>变化方式</th><th>约束作用</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>生命</td><td>5 格</td><td>受击、支付或状态崩溃时减少</td><td>限定可承受的错误次数</td></tr>
+      <tr><td>灯油</td><td>6 格</td><td>每段路线或强制照明时消耗</td><td>控制探索距离和光源使用</td></tr>
+      <tr><td>饥饿</td><td>0-5</td><td>时间推进与进食改变</td><td>长期拖延产生身体惩罚</td></tr>
+      <tr><td>惊惧</td><td>0-100</td><td>黑暗、目睹威胁或错误调查上升</td><td>迫使玩家在资源之外管理精神状态</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>资源短缺必须由选择造成，而不是随机没收。随机性可以改变敌人位置或掉落，但不应让一个正确路线因为不可预测的资源清零直接失效。</p>
+                </div>
+              </details>
+<details class="concept-details">
+                <summary>
+                  <span>08 UI UX 与平台</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>界面以单屏状态读取为主。玩家应始终能看到灯火、身体、库存和当前房间，不需要频繁打开菜单确认生死资源。</p>
+<ul><li>横屏固定布局，场景区域保持主要视野，状态条和操作提示不遮挡玩家周围一步内的空间。</li><li>灯火、饥饿、惊惧和创伤使用不同形状与颜色提示，不只依赖红色或数值。</li><li>观察提示只在可交互物进入范围时出现；不可交互内容保持低调，避免屏幕被提示覆盖。</li><li>手机进入竖屏时显示旋转提示，并提供全屏横屏入口；音频设置和语言切换不放进常驻战斗区。</li></ul>
+                </div>
+              </details>
+<details class="concept-details">
+                <summary>
+                  <span>09 美术与声音</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>视觉采用低分辨率像素地牢、有限色板和暖色灯火对比。场景不依赖真实照片，而通过墙砖、床铺、封条、阀门和旧纸张建立地下设施的可信度。</p>
+<p>声音承担导航功能：水滴、风、脚步、呼吸和抓挠分别指向不同风险。熄灯后环境声应保持可读，避免玩家失去听觉线索。</p>
+                </div>
+              </details>
+<details class="concept-details">
+                <summary>
+                  <span>10 AI 协作与个人职责</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>AI用于扩充内容变体、生成代码骨架和辅助检查规则，但核心取舍必须由设计者先定义并逐项验收。</p>
+<ul><li>使用AI整理房间文本、敌人提示和危险反馈的多种写法，再由设计者统一语气和信息密度。</li><li>使用模型辅助生成状态切换、战斗和死亡记忆代码，再通过实际通关检查资源是否形成死锁。</li><li>使用自动化试玩覆盖主要路线、死亡重试、手机横屏与中英切换；最终的手感与节奏由人工试玩决定。</li></ul>
+                </div>
+              </details>
+<details class="concept-details">
+                <summary>
+                  <span>11 测试与验收</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>测试目标是证明玩家能够通过观察学会规则，并在有限资源下找到不止一条可解释路径。</p>
+<div class="concept-table-wrap">
+  <table>
+    <thead>
+      <tr><th>测试维度</th><th>验收标准</th><th>检查方式</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>主路线通关</td><td>在不触发不可恢复死锁的前提下到达出口</td><td>自动化全流程 + 人工试玩</td></tr>
+      <tr><td>死亡继承</td><td>死亡后保留路线知识，清理本轮资源状态</td><td>重复两轮并比对状态</td></tr>
+      <tr><td>威胁反馈</td><td>玩家在接触威胁前至少获得一种可读线索</td><td>逐房间检查提示和声音</td></tr>
+      <tr><td>移动端适配</td><td>横屏完整操作，竖屏阻断并有旋转提示</td><td>桌面、手机横屏与竖屏检查</td></tr>
+    </tbody>
+  </table>
+</div>
+                </div>
+              </details>
+<details class="concept-details">
+                <summary>
+                  <span>12 风险与后续</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div class="concept-details-body">
+                  <p>最大的风险是黑暗和资源压力叠加后让玩家觉得失败来自猜测。</p>
+<div class="concept-table-wrap">
+  <table>
+    <thead>
+      <tr><th>风险</th><th>影响</th><th>应对</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>提示不足</td><td>玩家无法解释死亡原因</td><td>在房间入口提供声音、痕迹或NPC短句提示</td></tr>
+      <tr><td>资源死锁</td><td>玩家进入无法完成的状态</td><td>提供低收益替代路线或明确失败反馈</td></tr>
+      <tr><td>黑暗阅读疲劳</td><td>长时间低照度导致视觉疲劳</td><td>控制纯黑时长，增加稳定形状和暖色高光</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3>后续计划</h3>
+<ul><li>补充敌人类型与房间组合，让同一资源在不同房间拥有不同优先级。</li><li>加入更清晰的路线笔记和已确认规则页，降低记忆负担但不移除探索感。</li><li>通过多轮试玩调整灯火与医疗资源的比例，观察玩家是否形成可复述的策略。</li></ul>
+                </div>
+              </details>
+            </section>
+    </article>
+  </div>
+
+  <nav class="concept-page-nav" aria-label="项目切换">
+    <a href="./index.html">返回全部概念</a>
+    <a href="./before-the-rain-stops.html">下一个：雨停之前 <span aria-hidden="true">→</span></a>
+  </nav>
+</main>
+    <footer class="concept-footer">
+      <span>1111号 · 2026 Game Concept Archive</span>
+      <a href="../../index.html#projects">返回作品集</a>
+    </footer>
+  </body>
+</html>
