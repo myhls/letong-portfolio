@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.1 - 2026-12-05
+
+- Replaced the separate Game Concept Archive entry block with a unified sixteen-project grid.
+- Added all ten game concepts as project cards alongside the six existing case studies.
+- Added a dedicated "新游戏概念" filter and normalized desktop, tablet and mobile card layouts.
+
 ## v0.9.0 - 2026-12-04
 
 - Added a new Game Concept Archive with ten complete game design documents.

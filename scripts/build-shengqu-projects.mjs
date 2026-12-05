@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = resolve(root, "content/shengqu-ai/projects.json");
 const outputRoot = resolve(root, "site/projects/shengqu-ai");
-const cssVersion = "0.9.0";
+const indexPath = resolve(root, "site/index.html");
+const cssVersion = "0.9.1";
 
 function escapeHtml(value) {
   return String(value)
@@ -157,6 +158,40 @@ function renderCard(project) {
       <span class="concept-card-action">打开策划案 <span aria-hidden="true">→</span></span>
     </div>
   </a>
+</article>`;
+}
+
+function renderMainProjectCard(project) {
+  const visual = project.heroImage
+    ? `<div class="project-visual concept-project-visual has-image" aria-hidden="true">
+        <img src="assets/projects/shengqu-ai/twelve-twelve/${escapeHtml(
+          project.heroImage
+        )}" alt="" loading="lazy" decoding="async" />
+        <span class="concept-project-index">${String(project.order).padStart(2, "0")}</span>
+      </div>`
+    : `<div class="project-visual concept-project-visual" aria-hidden="true">
+        <span class="concept-project-index">${String(project.order).padStart(2, "0")}</span>
+        <strong>${escapeHtml(project.englishTitle)}</strong>
+        <span>NEW GAME CONCEPT</span>
+      </div>`;
+
+  return `<article class="project-card concept-project-card reveal" data-project-categories="concept">
+  <a class="project-link" href="projects/shengqu-ai/${escapeHtml(
+    project.slug
+  )}.html" aria-label="查看${escapeHtml(project.title)}游戏概念详情"></a>
+  ${visual}
+  <div class="project-copy">
+    <div class="project-meta">
+      <span>${escapeHtml(project.genre)}</span>
+      <span>${escapeHtml(project.status)}</span>
+    </div>
+    <h3>${escapeHtml(project.title)}</h3>
+    <p>${escapeHtml(project.tagline)}</p>
+    <ul class="tag-list">
+      ${project.tags.slice(0, 3).map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}
+    </ul>
+    <span class="project-cta">查看策划案 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg></span>
+  </div>
 </article>`;
 }
 
@@ -328,6 +363,19 @@ async function main() {
 
   for (const project of data.projects) {
     await writeFile(resolve(outputRoot, `${project.slug}.html`), renderDetail(project, data), "utf8");
+  }
+
+  const startMarker = "<!-- SHENGQU_PROJECT_CARDS_START -->";
+  const endMarker = "<!-- SHENGQU_PROJECT_CARDS_END -->";
+  const indexHtml = await readFile(indexPath, "utf8");
+  const markerPattern = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
+  assert(markerPattern.test(indexHtml), "主项目页缺少游戏概念卡片占位标记");
+  const cardBlock = `${startMarker}
+${data.projects.map(renderMainProjectCard).join("\n")}
+${endMarker}`;
+  const updatedIndex = indexHtml.replace(markerPattern, cardBlock);
+  if (updatedIndex !== indexHtml) {
+    await writeFile(indexPath, updatedIndex, "utf8");
   }
 
   console.log(
