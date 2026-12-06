@@ -1,12 +1,13 @@
 {
   "name": "agent-1111-portfolio",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "type": "module",
   "scripts": {
     "build:concepts": "node scripts/build-shengqu-projects.mjs",
     "build:journal": "node scripts/build-journal.mjs",
     "dev": "node server.mjs",
+    "security:check": "node scripts/security-check.mjs",
     "start": "node server.mjs"
   },
   "engines": {

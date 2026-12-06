@@ -24,6 +24,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Security check
+        run: node scripts/security-check.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.2 - 2026-12-06
+
+- Added a non-secret `.env.example`.
+- Added an automated security check covering worktree files, deployment output, tracked paths and Git history.
+- Made GitHub Pages deployment fail before upload when the security check does not pass.
+
 ## v0.9.1 - 2026-12-05
 
 - Replaced the separate Game Concept Archive entry block with a unified sixteen-project grid.
