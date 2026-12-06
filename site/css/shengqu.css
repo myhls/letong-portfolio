@@ -153,6 +153,7 @@
 }
 
 .concept-card {
+  position: relative;
   min-width: 0;
   border-top: 1px solid var(--simple-line);
 }
@@ -268,6 +269,7 @@
   height: 100%;
   display: block;
   object-fit: cover;
+  object-position: center 16%;
 }
 
 .concept-card-featured h2 {
@@ -405,15 +407,44 @@
   line-height: 1.65;
 }
 
+.concept-detail-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+  border: 1px solid var(--simple-coral);
+  border-radius: 999px;
+  background: var(--simple-coral);
+  padding: 10px 15px;
+  color: var(--simple-white);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.concept-detail-play:hover {
+  background: var(--simple-white);
+  color: var(--simple-coral);
+  transform: translateY(-1px);
+}
+
 .concept-detail-cover {
+  display: grid;
+  place-items: end center;
   margin: 36px 0 0;
+  border: 1px solid var(--simple-line-dark);
+  background: rgba(255, 250, 255, 0.58);
+  padding: 22px;
 }
 
 .concept-detail-cover img {
-  width: 100%;
+  width: min(100%, 520px);
+  max-height: 720px;
   display: block;
   border: 1px solid var(--simple-line-dark);
   background: var(--simple-white);
+  object-fit: contain;
 }
 
 .concept-content-layout {
@@ -768,6 +799,14 @@
     font-size: 24px;
   }
 
+  .project-play-link,
+  .concept-play-link {
+    top: 10px;
+    right: 10px;
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
   .concept-card-featured h2 {
     font-size: 28px;
   }
@@ -801,6 +840,10 @@
 
   .concept-detail-summary {
     font-size: 13px;
+  }
+
+  .concept-detail-cover {
+    padding: 12px;
   }
 
   .concept-tags span + span::before {

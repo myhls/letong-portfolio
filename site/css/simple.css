@@ -518,6 +518,35 @@ body {
   display: none;
 }
 
+.project-play-link,
+.concept-play-link {
+  position: absolute;
+  z-index: 7;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(47, 52, 94, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 250, 255, 0.94);
+  padding: 7px 11px;
+  color: var(--simple-coral);
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(47, 52, 94, 0.12);
+  backdrop-filter: blur(8px);
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.project-play-link:hover,
+.concept-play-link:hover {
+  background: var(--simple-coral);
+  color: var(--simple-white);
+  transform: translateY(-1px);
+}
+
 .concept-project-visual {
   position: relative;
   min-height: 0;
@@ -566,6 +595,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 16%;
 }
 
 .concept-project-visual.has-image .concept-project-index {
@@ -885,6 +915,25 @@ body {
   font-family: var(--simple-display);
   font-size: 46px;
   font-weight: 650;
+}
+
+.project-detail-cover {
+  display: grid;
+  place-items: center;
+  margin: 24px 0 0;
+  border: 1px solid var(--simple-line-dark);
+  border-radius: 8px;
+  background: rgba(255, 250, 255, 0.62);
+  padding: 20px;
+}
+
+.project-detail-cover img {
+  width: min(100%, 820px);
+  max-height: 560px;
+  display: block;
+  border: 1px solid var(--simple-line-dark);
+  background: var(--simple-white);
+  object-fit: contain;
 }
 
 .detail-summary {
@@ -1215,6 +1264,10 @@ body {
 
   .project-detail-hero h1 {
     font-size: 33px;
+  }
+
+  .project-detail-cover {
+    padding: 12px;
   }
 
   .coop-main {

@@ -8,6 +8,7 @@ const projects = {
     scope: "玩法概念 / 视觉方向 / 能量体系 / 关卡结构",
     summary:
       "一款可离线游玩的 H5 生态布局解谜。玩家摆放小怪物，让水分、阳光和孢子沿相邻格传递，并通过固定点结算完成目标。本人负责玩法概念、视觉方向、怪物与目标体系及内容结构；AI 负责代码实现、关卡生成与自动化验证。",
+    coverImage: "assets/magwitch-workshop.jpg",
     tags: ["生态能量转换", "固定点结算", "5 章 50 关", "反向构造关卡", "穷举求解验证"],
     contextTitle: "项目背景",
     context: [
@@ -41,6 +42,7 @@ const projects = {
       ["协作边界", "本人负责创意与美术；AI 负责代码、关卡生成与自动化验证。"],
       ["成品形态", "可离线游玩的 H5 原型，包含地图、提示、撤销和自动存档。"]
     ],
+    playUrl: "https://www.evomeme.com/games/pwb01a206ddd6ab726b964e422243c951a3",
     note: "说明：本项目采用人机协作流程。页面不把编程、求解器实现或全部关卡制作归为本人个人工程成果，5 章 50 关为规划内容结构。"
   },
   bifan: {
@@ -94,6 +96,7 @@ const projects = {
     scope: "核心机制 / 迷宫引导 / 视觉方案",
     summary:
       "在 48 小时 GameJam 中设计“面具”带来的风险收益选择：不戴面具可以恢复体力，但缺少方向；戴面具能发现隐藏线索和出口，却持续消耗体力并累积同化值。",
+    coverImage: "assets/projects/shengqu-ai/covers/smiling-shell.webp",
     tags: ["GameJam", "风险收益", "资源压力", "迷宫引导", "手绘视觉"],
     contextTitle: "设计命题",
     context: [
@@ -543,6 +546,14 @@ function renderProject(slug) {
         </div>
       </header>
 
+      ${
+        project.coverImage
+          ? `<figure class="project-detail-cover">
+              <img src="${project.coverImage}" alt="${project.title.split("｜")[0]}项目封面" loading="lazy" decoding="async" />
+            </figure>`
+          : ""
+      }
+
       <div class="detail-body">
         <aside class="detail-sidebar" aria-label="项目信息">
           <dl>
@@ -604,7 +615,12 @@ function renderProject(slug) {
           </section>
 
           <div class="detail-actions">
-            <a class="button button-primary" href="#projects">
+            ${
+              project.playUrl
+                ? `<a class="button button-primary" href="${project.playUrl}" target="_blank" rel="noreferrer">打开在线试玩 <span aria-hidden="true">↗</span></a>`
+                : ""
+            }
+            <a class="button ${project.playUrl ? "button-secondary" : "button-primary"}" href="#projects">
               返回全部项目
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5" /></svg>
             </a>

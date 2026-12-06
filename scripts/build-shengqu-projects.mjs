@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = resolve(root, "content/shengqu-ai/projects.json");
 const outputRoot = resolve(root, "site/projects/shengqu-ai");
 const indexPath = resolve(root, "site/index.html");
-const cssVersion = "1.0.1";
+const cssVersion = "1.0.2";
 
 function escapeHtml(value) {
   return String(value)
@@ -127,26 +127,42 @@ function pageShell({ title, description, content, pageClass = "" }) {
 `;
 }
 
+function projectImageSrc(project, prefix = "") {
+  if (project.coverImage) {
+    return `${prefix}assets/projects/shengqu-ai/${project.coverImage}`;
+  }
+  if (project.heroImage) {
+    return `${prefix}assets/projects/shengqu-ai/twelve-twelve/${project.heroImage}`;
+  }
+  return null;
+}
+
 function renderCard(project) {
-  const image = project.heroImage
+  const imageSrc = projectImageSrc(project, "../../");
+  const image = imageSrc
     ? `<div class="concept-card-media">
-        <img src="../../assets/projects/shengqu-ai/twelve-twelve/${escapeHtml(
-          project.heroImage
-        )}" alt="${escapeHtml(project.title)}游戏画面" loading="lazy" decoding="async" />
+        <img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(
+          project.title
+        )}项目封面" loading="lazy" decoding="async" />
       </div>`
     : "";
-  const featured = project.heroImage ? " concept-card-featured" : "";
+  const playLink = project.playUrl
+    ? `<a class="concept-play-link" href="${escapeHtml(
+        project.playUrl
+      )}" target="_blank" rel="noreferrer" aria-label="试玩${escapeHtml(
+        project.title
+      )}（新窗口打开）">试玩 <span aria-hidden="true">↗</span></a>`
+    : "";
 
-  return `<article class="concept-card${featured}">
+  return `<article class="concept-card">
+  ${playLink}
   <a class="concept-card-link" href="./${escapeHtml(project.slug)}.html" aria-label="查看${escapeHtml(
     project.title
   )}项目详情">
     ${image}
     <div class="concept-card-body">
       <div class="concept-card-topline">
-        <span>${String(project.order).padStart(2, "0")}${
-          project.heroImage ? " / FEATURED" : ""
-        }</span>
+        <span>${String(project.order).padStart(2, "0")}</span>
         <span>${escapeHtml(project.englishTitle)}</span>
       </div>
       <h2>${escapeHtml(project.title)}</h2>
@@ -162,11 +178,10 @@ function renderCard(project) {
 }
 
 function renderMainProjectCard(project) {
-  const visual = project.heroImage
+  const imageSrc = projectImageSrc(project);
+  const visual = imageSrc
     ? `<div class="project-visual concept-project-visual has-image" aria-hidden="true">
-        <img src="assets/projects/shengqu-ai/twelve-twelve/${escapeHtml(
-          project.heroImage
-        )}" alt="" loading="lazy" decoding="async" />
+        <img src="${escapeHtml(imageSrc)}" alt="" loading="lazy" decoding="async" />
         <span class="concept-project-index">${String(project.order).padStart(2, "0")}</span>
       </div>`
     : `<div class="project-visual concept-project-visual" aria-hidden="true">
@@ -179,6 +194,15 @@ function renderMainProjectCard(project) {
   <a class="project-link" href="projects/shengqu-ai/${escapeHtml(
     project.slug
   )}.html" aria-label="查看${escapeHtml(project.title)}游戏概念详情"></a>
+  ${
+    project.playUrl
+      ? `<a class="project-play-link" href="${escapeHtml(
+          project.playUrl
+        )}" target="_blank" rel="noreferrer" aria-label="试玩${escapeHtml(
+          project.title
+        )}（新窗口打开）">试玩 <span aria-hidden="true">↗</span></a>`
+      : ""
+  }
   ${visual}
   <div class="project-copy">
     <div class="project-meta">
@@ -196,7 +220,7 @@ function renderMainProjectCard(project) {
 }
 
 function renderIndex(data) {
-  const playable = data.projects.filter((project) => /可玩/.test(project.status)).length;
+  const playable = data.projects.filter((project) => project.playUrl).length;
   const content = `<main id="main">
   <section class="concept-hero concept-shell">
     <div>
@@ -206,7 +230,7 @@ function renderIndex(data) {
     </div>
     <dl class="concept-stats">
       <div><dt>游戏概念</dt><dd>${data.projects.length}</dd></div>
-      <div><dt>可玩版本</dt><dd>${playable}</dd></div>
+      <div><dt>在线试玩</dt><dd>${playable}</dd></div>
       <div><dt>类型跨度</dt><dd>恐怖 / 叙事 / 解谜</dd></div>
     </dl>
   </section>
@@ -233,12 +257,16 @@ function renderDetail(project, data) {
   const groups = sectionGroups(project.sections);
   const visible = groups.slice(0, 4);
   const deep = groups.slice(4);
-  const heroImage = project.heroImage
+  const imageSrc = projectImageSrc(project, "../../");
+  const heroImage = imageSrc
     ? `<figure class="concept-detail-cover">
-        <img src="../../assets/projects/shengqu-ai/twelve-twelve/${escapeHtml(
-          project.heroImage
-        )}" alt="${escapeHtml(project.title)}游戏主界面" />
+        <img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(project.title)}项目封面" />
       </figure>`
+    : "";
+  const playLink = project.playUrl
+    ? `<a class="concept-detail-play" href="${escapeHtml(
+        project.playUrl
+      )}" target="_blank" rel="noreferrer">打开试玩 <span aria-hidden="true">↗</span></a>`
     : "";
 
   const content = `<main id="main" class="concept-detail-main concept-shell">
@@ -269,6 +297,7 @@ function renderDetail(project, data) {
         <div><dt>状态</dt><dd>${escapeHtml(project.status)}</dd></div>
         <div><dt>职责</dt><dd>${escapeHtml(project.role)}</dd></div>
       </dl>
+      ${playLink}
     </aside>
   </header>
 
@@ -345,6 +374,16 @@ async function main() {
 
   for (const project of data.projects) {
     assert(project.title && project.summary && project.sections.length, `${project.slug}: 内容不完整`);
+    assert(
+      /^https:\/\/www\.evomeme\.com\/games\/[a-z0-9]+$/i.test(project.playUrl || ""),
+      `${project.slug}: 缺少有效的在线试玩地址`
+    );
+    if (project.coverImage) {
+      assert(
+        existsSync(resolve(root, "site/assets/projects/shengqu-ai", project.coverImage)),
+        `${project.slug}: 缺少项目封面 ${project.coverImage}`
+      );
+    }
     if (project.heroImage) {
       assert(
         existsSync(resolve(root, "site/assets/projects/shengqu-ai/twelve-twelve", project.heroImage)),

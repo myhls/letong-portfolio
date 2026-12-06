@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.2 - 2026-12-06
+
+- Added verified online play links to the eight game concepts and Witch's Monster Workshop.
+- Added project cover artwork to the project grid, concept archive and concept detail pages.
+- Added a dedicated Smiling Shell cover while leaving its unverified play link unpublished.
+- Added external-link affordances to project cards and expanded project detail actions.
+
 ## v1.0.1 - 2026-12-06
 
 - Added the provided pastel sky artwork as an optimized site-wide background image.
