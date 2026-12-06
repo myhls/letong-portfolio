@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = resolve(root, "content/shengqu-ai/projects.json");
 const outputRoot = resolve(root, "site/projects/shengqu-ai");
 const indexPath = resolve(root, "site/index.html");
-const cssVersion = "0.9.1";
+const cssVersion = "1.0.0";
 
 function escapeHtml(value) {
   return String(value)
@@ -93,7 +93,7 @@ function pageShell({ title, description, content, pageClass = "" }) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="${escapeHtml(description)}" />
-    <meta name="theme-color" content="#0d0d0e" />
+    <meta name="theme-color" content="#f7f3fc" />
     <title>${escapeHtml(title)}</title>
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../css/styles.css?v=${cssVersion}" />
@@ -243,7 +243,7 @@ function renderDetail(project, data) {
 
   const content = `<main id="main" class="concept-detail-main concept-shell">
   <nav class="concept-breadcrumb" aria-label="面包屑">
-    <a href="./index.html">10 款游戏概念档案</a>
+    <a href="./index.html">${escapeHtml(data.title)}</a>
     <span>/</span>
     <span>${String(project.order).padStart(2, "0")}</span>
   </nav>
@@ -337,8 +337,11 @@ function renderDetail(project, data) {
 
 async function main() {
   const data = JSON.parse(await readFile(dataPath, "utf8"));
-  assert(Array.isArray(data.projects) && data.projects.length === 10, "必须包含 10 个项目");
-  assert(new Set(data.projects.map((project) => project.slug)).size === 10, "项目 slug 必须唯一");
+  assert(Array.isArray(data.projects) && data.projects.length > 0, "必须包含游戏概念项目");
+  assert(
+    new Set(data.projects.map((project) => project.slug)).size === data.projects.length,
+    "项目 slug 必须唯一"
+  );
 
   for (const project of data.projects) {
     assert(project.title && project.summary && project.sections.length, `${project.slug}: 内容不完整`);

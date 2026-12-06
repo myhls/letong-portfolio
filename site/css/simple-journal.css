@@ -1,14 +1,14 @@
 :root {
-  --journal-paper: #0d0d0e;
-  --journal-ink: #f4f0ea;
-  --journal-ink-soft: #cbc4bd;
-  --journal-muted: #8f8781;
-  --journal-line: #2b2627;
-  --journal-line-dark: #4d3332;
-  --journal-blue: #241315;
-  --journal-blue-deep: #d9463d;
-  --journal-coral: #f04a3e;
-  --journal-white: #151213;
+  --journal-paper: #f7f3fc;
+  --journal-ink: #2f345e;
+  --journal-ink-soft: #525a78;
+  --journal-muted: #686d89;
+  --journal-line: #ded6e9;
+  --journal-line-dark: #bbb0d0;
+  --journal-blue: #e1e7fb;
+  --journal-blue-deep: #626ca8;
+  --journal-coral: #a8446f;
+  --journal-white: #fffaff;
   --journal-display: "Aptos Display", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
   --journal-body: "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
@@ -26,17 +26,17 @@ body {
 }
 
 ::selection {
-  background: rgba(240, 74, 62, 0.3);
+  background: rgba(168, 68, 111, 0.2);
   color: var(--journal-ink);
 }
 
 :focus-visible {
-  outline-color: rgba(240, 74, 62, 0.78);
+  outline-color: rgba(168, 68, 111, 0.7);
 }
 
 .journal-header {
   border-bottom: 1px solid var(--journal-line);
-  background: rgba(13, 13, 14, 0.94);
+  background: rgba(247, 243, 252, 0.94);
   backdrop-filter: blur(14px);
 }
 

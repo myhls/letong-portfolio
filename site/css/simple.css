@@ -1,15 +1,15 @@
 :root {
-  --simple-paper: #0d0d0e;
-  --simple-paper-deep: #151313;
-  --simple-ink: #f4f0ea;
-  --simple-ink-soft: #cbc4bd;
-  --simple-muted: #8f8781;
-  --simple-line: #2b2627;
-  --simple-line-dark: #4d3332;
-  --simple-blue: #241315;
-  --simple-blue-deep: #d9463d;
-  --simple-coral: #f04a3e;
-  --simple-white: #151213;
+  --simple-paper: #f7f3fc;
+  --simple-paper-deep: #efe8f6;
+  --simple-ink: #2f345e;
+  --simple-ink-soft: #525a78;
+  --simple-muted: #686d89;
+  --simple-line: #ded6e9;
+  --simple-line-dark: #bbb0d0;
+  --simple-blue: #e1e7fb;
+  --simple-blue-deep: #626ca8;
+  --simple-coral: #a8446f;
+  --simple-white: #fffaff;
   --simple-display: "Aptos Display", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
   --simple-body: "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
@@ -26,17 +26,17 @@ body {
 }
 
 ::selection {
-  background: rgba(240, 74, 62, 0.3);
+  background: rgba(168, 68, 111, 0.2);
   color: var(--simple-ink);
 }
 
 :focus-visible {
-  outline-color: rgba(240, 74, 62, 0.78);
+  outline-color: rgba(168, 68, 111, 0.7);
 }
 
 .site-header {
   border-bottom: 1px solid var(--simple-line);
-  background: rgba(13, 13, 14, 0.94);
+  background: rgba(247, 243, 252, 0.94);
   box-shadow: none;
   backdrop-filter: blur(14px);
 }
@@ -157,14 +157,13 @@ body {
 }
 
 .simple-home {
-  width: min(calc(100% - 64px), 1320px);
+  width: min(calc(100% - 64px), 1100px);
   min-height: calc(100svh - var(--header-height));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(520px, 1.1fr);
-  gap: 76px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  padding: 58px 0 72px;
+  padding: 86px 0 96px;
 }
 
 .simple-home-copy {
@@ -181,21 +180,22 @@ body {
 }
 
 .simple-home h1 {
+  max-width: 1000px;
   margin: 0;
   color: var(--simple-ink);
   font-family: var(--simple-display);
-  font-size: 50px;
+  font-size: 62px;
   font-weight: 650;
   line-height: 1.14;
   letter-spacing: 0;
 }
 
 .simple-home h1 span {
-  color: var(--simple-coral);
+  color: var(--simple-blue-deep);
 }
 
 .simple-lead {
-  max-width: 590px;
+  max-width: 690px;
   margin: 30px 0 0;
   color: var(--simple-ink-soft);
   font-size: 16px;
@@ -270,77 +270,6 @@ body {
   height: 4px;
   border-radius: 50%;
   background: var(--simple-coral);
-}
-
-.simple-feature {
-  position: relative;
-  width: min(100%, 735px);
-  justify-self: end;
-  color: var(--simple-ink);
-}
-
-.simple-feature::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 30px;
-  right: -24px;
-  bottom: 78px;
-  left: 26px;
-  background: var(--simple-blue);
-}
-
-.simple-feature-art {
-  position: relative;
-  z-index: 1;
-  display: block;
-  border: 1px solid var(--simple-line-dark);
-  background: var(--simple-white);
-  padding: 10px;
-  transform: rotate(0.55deg);
-  transition: transform 220ms ease, border-color 220ms ease;
-}
-
-.simple-feature:hover .simple-feature-art {
-  border-color: var(--simple-coral);
-  transform: rotate(0deg) translateY(-3px);
-}
-
-.simple-feature img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.simple-feature-copy {
-  position: relative;
-  z-index: 1;
-  width: calc(100% - 44px);
-  margin: 16px 0 0 auto;
-  display: grid;
-  gap: 3px;
-  background: var(--simple-paper);
-  padding: 13px 0 0 18px;
-}
-
-.simple-feature-copy small {
-  color: var(--simple-coral);
-  font-family: "Arial Narrow", var(--simple-body);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
-.simple-feature-copy strong {
-  color: var(--simple-ink);
-  font-family: var(--simple-display);
-  font-size: 22px;
-  font-weight: 650;
-}
-
-.simple-feature-copy > span {
-  color: var(--simple-muted);
-  font-size: 12px;
 }
 
 /* Shared page headings */
@@ -1084,13 +1013,7 @@ body {
 @media (max-width: 1040px) {
   .simple-home {
     grid-template-columns: 1fr;
-    gap: 46px;
     padding-top: 54px;
-  }
-
-  .simple-feature {
-    justify-self: stretch;
-    width: min(100%, 780px);
   }
 
   .simple-home h1 {
@@ -1235,7 +1158,6 @@ body {
   }
 
   .simple-home {
-    gap: 36px;
     padding: 38px 0 54px;
   }
 
@@ -1261,23 +1183,6 @@ body {
 
   .simple-meta span:not(:last-child)::after {
     display: none;
-  }
-
-  .simple-feature::before {
-    right: -10px;
-    bottom: 80px;
-  }
-
-  .simple-feature-art {
-    padding: 6px;
-  }
-
-  .simple-feature-copy {
-    width: calc(100% - 18px);
-  }
-
-  .simple-feature-copy strong {
-    font-size: 20px;
   }
 
   .projects-section,

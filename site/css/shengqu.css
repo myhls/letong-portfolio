@@ -9,7 +9,7 @@
   z-index: 50;
   top: 0;
   border-bottom: 1px solid var(--simple-line);
-  background: rgba(13, 13, 14, 0.95);
+  background: rgba(247, 243, 252, 0.95);
   backdrop-filter: blur(14px);
 }
 

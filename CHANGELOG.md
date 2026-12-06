@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0 - 2026-12-06
+
+- Removed the duplicate Witch's Monster Workshop and Smiling Shell concept entries from the new-project collection.
+- Removed the featured project block from the homepage and updated the main headline.
+- Replaced the black-and-red theme with a pastel pink, lavender and blue palette.
+- Rebuilt the public resume using the updated December 2026 experience while preserving the 1111 alias and withholding the phone number.
+
 ## v0.9.2 - 2026-12-06
 
 - Added a non-secret `.env.example`.
