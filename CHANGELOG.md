@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1 - 2026-12-06
+
+- Added the provided pastel sky artwork as an optimized site-wide background image.
+- Added a shallow color veil to preserve text contrast across the home, project and Journal pages.
+- Kept the existing pastel design tokens and responsive layout unchanged.
+
 ## v1.0.0 - 2026-12-06
 
 - Removed the duplicate Witch's Monster Workshop and Smiling Shell concept entries from the new-project collection.

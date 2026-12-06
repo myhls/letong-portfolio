@@ -19,7 +19,15 @@ html {
 
 body {
   background-color: var(--journal-paper);
-  background-image: none;
+  background-image: linear-gradient(
+      rgba(247, 243, 252, 0.62),
+      rgba(247, 243, 252, 0.86)
+    ),
+    url("../assets/pastel-sky.webp");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
   color: var(--journal-ink-soft);
   font-family: var(--journal-body);
   line-height: 1.8;
@@ -506,6 +514,10 @@ body {
 }
 
 @media (max-width: 680px) {
+  body {
+    background-attachment: scroll;
+  }
+
   .journal-header-inner,
   .journal-main,
   .article-main,

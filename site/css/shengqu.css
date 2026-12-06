@@ -1,6 +1,6 @@
 .concept-page {
   min-width: 320px;
-  background: var(--simple-paper);
+  background-color: var(--simple-paper);
   color: var(--simple-ink-soft);
 }
 
@@ -721,6 +721,10 @@
 }
 
 @media (max-width: 620px) {
+  .concept-page {
+    background-attachment: scroll;
+  }
+
   .concept-header-inner {
     min-height: 64px;
   }
