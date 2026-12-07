@@ -67,6 +67,9 @@ a custom email provider is configured.
 ## Current deployment state
 
 - The Cloudflare Worker is deployed on the Workers Free plan.
-- `myhls.github.io` is included in the Worker's allowed CORS origins.
+- `myhls.github.io` is the only allowed browser origin.
 - The first Admin account has been created.
-- The GitHub App connection is the remaining first-run step.
+- The GitHub App is connected to `myhls/interview-vault`.
+- Admin and Viewer login flows have been verified.
+- Admin write access was verified with a temporary record and cleaned up.
+- A temporary Viewer account was tested and removed; only the owner Admin remains.
