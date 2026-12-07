@@ -23,7 +23,9 @@ const mimeTypes = {
   ".svg": "image/svg+xml",
   ".webmanifest": "application/manifest+json",
   ".webp": "image/webp",
-  ".woff2": "font/woff2"
+  ".woff2": "font/woff2",
+  ".yaml": "application/yaml; charset=utf-8",
+  ".yml": "application/yaml; charset=utf-8"
 };
 
 function resolveRequestPath(urlPath) {

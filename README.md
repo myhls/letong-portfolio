@@ -1,6 +1,6 @@
 # 1111号个人求职网站
 
-当前版本：`v1.0.2`（在线试玩与项目封面版）
+当前版本：`v1.0.3`（私有题库工作台版）
 
 面向游戏与内容岗位招聘者的零依赖静态作品集。包含顶部导航、6 个已完成案例、8 款游戏概念档案、成长档案、游戏策划观察日记、创作与社群实践、简历下载与联系方式。
 
@@ -57,6 +57,22 @@ npm run security:check
 - 演示视频：`site/assets/system-demo.mp4`
 - 简历 HTML 源文件：`sources/resume-print.html`
 - 内容采集表：`outputs/个人网站内容采集表.xlsx`
+
+### 私有题库工作台
+
+`site/vault/` 是从公开作品集进入的私有工作台，使用 MIT 开源的
+Sveltia CMS。题目内容不存放在本仓库，而是存放在私有仓库
+`myhls/interview-vault`。访问者必须在 Sveltia CMS Additions 中拥有由管理员
+分配的账号，才能读取或编辑题库。
+
+更新编辑器运行文件：
+
+```powershell
+npm install
+npm run sync:vault-cms
+```
+
+详细部署、权限和数据模型说明见 [docs/VAULT.md](docs/VAULT.md)。
 
 ## Game Design Journal
 

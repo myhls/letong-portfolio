@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f7f3fc" />
+    <title>私有题库｜1111号</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        background: #f7f3fc;
+        color: #2f345e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background:
+          linear-gradient(rgba(247, 243, 252, 0.72), rgba(247, 243, 252, 0.9)),
+          url("../assets/pastel-sky.webp") center / cover fixed;
+      }
+
+      main {
+        width: min(calc(100% - 40px), 620px);
+        border-top: 1px solid #bbb0d0;
+        border-bottom: 1px solid #bbb0d0;
+        padding: 42px 0;
+      }
+
+      .kicker {
+        margin: 0 0 14px;
+        color: #a8446f;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 7vw, 56px);
+        line-height: 1.12;
+      }
+
+      p {
+        max-width: 520px;
+        margin: 20px 0 0;
+        color: #686d89;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      a {
+        display: inline-block;
+        margin-top: 24px;
+        border-bottom: 1px solid #a8446f;
+        padding-bottom: 4px;
+        color: #2f345e;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .note {
+        margin-top: 30px;
+        border-left: 2px solid #a8446f;
+        padding-left: 14px;
+        color: #525a78;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="vault-status" aria-live="polite">
+      <p class="kicker">PRIVATE WORKSPACE / 1111</p>
+      <h1>私有题库</h1>
+      <p>
+        这里用于保存笔试、面试和复盘记录。内容存放在独立私有仓库，
+        不会进入公开作品集。
+      </p>
+      <p class="note">
+        正在检查私有工作区配置。首次使用需要完成 GitHub 与 Cloudflare
+        授权，完成前不会显示任何题库内容。
+      </p>
+      <a href="../index.html#projects">返回作品集</a>
+    </main>
+    <script type="module" src="./vault-boot.js?v=1.0.3"></script>
+  </body>
+</html>

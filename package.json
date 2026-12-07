@@ -1,16 +1,20 @@
 {
   "name": "agent-1111-portfolio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "scripts": {
     "build:concepts": "node scripts/build-shengqu-projects.mjs",
     "build:journal": "node scripts/build-journal.mjs",
+    "sync:vault-cms": "node scripts/sync-sveltia-cms.mjs",
     "dev": "node server.mjs",
     "security:check": "node scripts/security-check.mjs",
     "start": "node server.mjs"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@sveltia/cms": "^5.6.6"
   }
 }

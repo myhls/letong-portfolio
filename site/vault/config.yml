@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../vendor/sveltia-cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: myhls/interview-vault
+  branch: main
+  auth_type: additions
+  base_url: https://portfolio-vault-auth.REPLACE_ME.workers.dev
+
+site_url: https://myhls.github.io/letong-portfolio/
+display_url: https://myhls.github.io/letong-portfolio/
+publish_mode: simple
+media_folder: attachments
+public_folder: /attachments
+
+slug:
+  encoding: unicode
+  clean_accents: false
+  sanitize_replacement: "-"
+  trim: true
+  lowercase: true
+  timezone: local
+
+collections:
+  - name: interview_records
+    label: 笔试与面试记录
+    label_singular: 记录
+    folder: records
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{title}} · {{company}} · {{stage}}"
+    sortable_fields:
+      - date
+      - company
+      - stage
+      - status
+    view_filters:
+      - label: 全部
+        field: status
+        pattern: ""
+      - label: 待准备
+        field: status
+        pattern: 待准备
+      - label: 待面试
+        field: status
+        pattern: 待面试
+      - label: 待复盘
+        field: status
+        pattern: 待复盘
+      - label: 已归档
+        field: status
+        pattern: 已归档
+    fields:
+      - label: 标题
+        name: title
+        widget: string
+        hint: 例如：某公司系统策划笔试题
+      - label: 公司
+        name: company
+        widget: string
+      - label: 岗位
+        name: role
+        widget: string
+      - label: 阶段
+        name: stage
+        widget: select
+        options:
+          - 笔试
+          - 一面
+          - 二面
+          - HR 面
+          - 其他
+      - label: 日期
+        name: date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+      - label: 状态
+        name: status
+        widget: select
+        options:
+          - 待准备
+          - 待面试
+          - 待复盘
+          - 已归档
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        default: []
+        hint: 用逗号或逐项添加，例如：系统设计、数值、叙事
+      - label: 题目 / 任务
+        name: question
+        widget: text
+      - label: 我的回答
+        name: answer
+        widget: text
+        required: false
+      - label: 复盘
+        name: reflection
+        widget: text
+        required: false
+      - label: 附件
+        name: attachment
+        widget: file
+        required: false
+        hint: 可上传 PDF、图片或补充材料；单个文件请控制在 50 MB 以内

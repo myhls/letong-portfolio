@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = resolve(root, "content/shengqu-ai/projects.json");
 const outputRoot = resolve(root, "site/projects/shengqu-ai");
 const indexPath = resolve(root, "site/index.html");
-const cssVersion = "1.0.2";
+const cssVersion = "1.0.3";
 
 function escapeHtml(value) {
   return String(value)

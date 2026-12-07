@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.3 - 2026-12-07
+
+- Added a noindex private vault workspace at `/vault/` backed by a separate private GitHub repository.
+- Added Sveltia CMS with structured written-test and interview record fields.
+- Added self-hosted CMS runtime assets to avoid a third-party script dependency.
+- Added Cloudflare Workers authentication scaffold for admin, editor and viewer roles.
+- Kept the vault unlinked from public navigation and excluded it from robots crawling.
+
 ## v1.0.2 - 2026-12-06
 
 - Added verified online play links to the eight game concepts and Witch's Monster Workshop.
