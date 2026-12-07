@@ -4,7 +4,7 @@ backend:
   repo: myhls/interview-vault
   branch: main
   auth_type: additions
-  base_url: https://portfolio-vault-auth.REPLACE_ME.workers.dev
+  base_url: https://portfolio-vault-auth.portfolio-vault-auth.workers.dev
 
 site_url: https://myhls.github.io/letong-portfolio/
 display_url: https://myhls.github.io/letong-portfolio/

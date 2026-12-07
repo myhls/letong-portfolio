@@ -54,7 +54,7 @@ a custom email provider is configured.
 
 1. Deploy `vault-service/` to Cloudflare Workers.
 2. Set `ADMIN_SECRET` as a Worker secret and keep it in a password manager.
-3. Replace the placeholder Worker URL in `site/vault/config.yml`.
+3. Keep the deployed Worker URL in `site/vault/config.yml`.
 4. Open `/vault/`, run the first-run wizard and connect
    `myhls/interview-vault`.
 5. Install the generated GitHub App only on that private repository.
