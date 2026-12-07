@@ -63,7 +63,9 @@ npm run security:check
 `site/vault/` 是从公开作品集进入的私有工作台，使用 MIT 开源的
 Sveltia CMS。题目内容不存放在本仓库，而是存放在私有仓库
 `myhls/interview-vault`。访问者必须在 Sveltia CMS Additions 中拥有由管理员
-分配的账号，才能读取或编辑题库。
+分配的账号，才能读取或编辑题库。线上管理端位于：
+
+`https://myhls.github.io/letong-portfolio/vault/`
 
 更新编辑器运行文件：
 

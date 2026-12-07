@@ -5,7 +5,8 @@
 - Added a noindex private vault workspace at `/vault/` backed by a separate private GitHub repository.
 - Added Sveltia CMS with structured written-test and interview record fields.
 - Added self-hosted CMS runtime assets to avoid a third-party script dependency.
-- Added Cloudflare Workers authentication scaffold for admin, editor and viewer roles.
+- Added a deployed Cloudflare Workers authentication service for admin, editor and viewer roles.
+- Verified admin writes and viewer read-only access against the private GitHub repository.
 - Kept the vault unlinked from public navigation and excluded it from robots crawling.
 
 ## v1.0.2 - 2026-12-06
