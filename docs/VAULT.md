@@ -8,6 +8,7 @@ The private vault is deliberately separate from the public portfolio build.
 - Public deployed URL: `https://myhls.github.io/letong-portfolio/`
 - Private content repository: `myhls/interview-vault`
 - Public vault entry: `https://myhls.github.io/letong-portfolio/vault/`
+- Authentication Worker: `https://portfolio-vault-auth.portfolio-vault-auth.workers.dev`
 
 The public repository contains only the CMS application and its configuration.
 It must never contain interview questions, answers, attachments or access
@@ -62,3 +63,10 @@ a custom email provider is configured.
 7. Add approved reviewers as Viewer accounts.
 8. Open `/vault/` in a new browser session and verify that Viewer controls are
    read-only.
+
+## Current deployment state
+
+- The Cloudflare Worker is deployed on the Workers Free plan.
+- `myhls.github.io` is included in the Worker's allowed CORS origins.
+- The first Admin account has been created.
+- The GitHub App connection is the remaining first-run step.
