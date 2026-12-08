@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.4 - 2026-12-08
+
+- Rebuilt the public resume from the December 2026 version.
+- Added the UE5 third-person action-interaction demo and updated the game practice section.
+- Added current project links and refreshed the engineering skills line.
+- Preserved the 1111 alias and omitted the phone number from the public resume.
+
 ## v1.0.3 - 2026-12-07
 
 - Added a noindex private vault workspace at `/vault/` backed by a separate private GitHub repository.
