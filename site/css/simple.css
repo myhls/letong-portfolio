@@ -1014,6 +1014,23 @@ body {
   color: var(--simple-ink);
 }
 
+.masked-account-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+}
+
+.masked-account-name small {
+  border: 1px solid var(--simple-line-dark);
+  padding: 3px 7px;
+  color: var(--simple-muted);
+  font-family: var(--simple-body);
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
 .account-stats span,
 .account-note > span,
 .event-list article > span {

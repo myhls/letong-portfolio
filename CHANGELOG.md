@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.5 - 2026-12-08
+
+- Removed the two named creative accounts from the public content page.
+- Replaced identifying event titles with generic creative-project labels.
+- Added an explicit "account name hidden" status.
+
 ## v1.0.4 - 2026-12-08
 
 - Rebuilt the public resume from the December 2026 version.
