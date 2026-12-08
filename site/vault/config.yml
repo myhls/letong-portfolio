@@ -102,6 +102,16 @@ collections:
         name: reflection
         widget: text
         required: false
+      - label: 录音转写
+        name: transcript
+        widget: file
+        required: false
+        hint: 保存面试录音转写文本
+      - label: 复盘文档
+        name: review_file
+        widget: file
+        required: false
+        hint: 保存完整的面试复盘总结
       - label: 附件
         name: attachment
         widget: file

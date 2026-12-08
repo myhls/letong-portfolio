@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.6 - 2026-12-08
+
+- Added separate private-vault fields for interview transcripts and review files.
+- Kept the original transcript and review document as private attachments.
+
 ## v1.0.5 - 2026-12-08
 
 - Removed the two named creative accounts from the public content page.
