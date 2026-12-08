@@ -34,7 +34,15 @@ async function boot() {
     document.body.append(script);
   }).catch(() => {
     showSetupMessage("编辑器加载失败，请检查网络后刷新页面。");
+    return;
   });
+
+  const returnLink = document.createElement("a");
+  returnLink.className = "vault-return-link";
+  returnLink.href = "../index.html#projects";
+  returnLink.textContent = "返回作品集";
+  returnLink.setAttribute("aria-label", "返回公开作品集");
+  document.body.append(returnLink);
 }
 
 boot();

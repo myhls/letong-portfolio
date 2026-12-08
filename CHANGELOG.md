@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.7 - 2026-12-08
+
+- Added a discreet private-workspace link to the public footer.
+- Added a persistent return-to-portfolio button inside the private vault.
+
 ## v1.0.6 - 2026-12-08
 
 - Added separate private-vault fields for interview transcripts and review files.

@@ -76,6 +76,30 @@
         font-size: 11px;
         line-height: 1.8;
       }
+
+      .vault-return-link {
+        position: fixed;
+        z-index: 2147483646;
+        right: 18px;
+        bottom: 18px;
+        margin: 0;
+        border: 1px solid rgba(47, 52, 94, 0.22);
+        border-radius: 999px;
+        background: rgba(255, 250, 255, 0.96);
+        padding: 9px 13px;
+        color: #2f345e;
+        font-size: 11px;
+        line-height: 1;
+        box-shadow: 0 5px 18px rgba(47, 52, 94, 0.14);
+        backdrop-filter: blur(10px);
+      }
+
+      @media (max-width: 780px) {
+        .vault-return-link {
+          right: 12px;
+          bottom: 68px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -92,6 +116,6 @@
       </p>
       <a href="../index.html#projects">返回作品集</a>
     </main>
-    <script type="module" src="./vault-boot.js?v=1.0.3"></script>
+    <script type="module" src="./vault-boot.js?v=1.0.7"></script>
   </body>
 </html>

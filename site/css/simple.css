@@ -1031,6 +1031,50 @@ body {
   letter-spacing: 0.04em;
 }
 
+.vault-site-footer {
+  border-top: 1px solid var(--simple-line);
+  background: rgba(247, 243, 252, 0.9);
+}
+
+.vault-footer-inner {
+  width: min(calc(100% - 64px), 1200px);
+  min-height: 108px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--simple-muted);
+  font-size: 10px;
+}
+
+.vault-footer-inner > div {
+  display: grid;
+  gap: 5px;
+}
+
+.vault-footer-inner strong {
+  color: var(--simple-ink);
+  font-size: 14px;
+}
+
+.vault-footer-inner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.vault-footer-inner a {
+  border-bottom: 1px solid transparent;
+  color: var(--simple-ink-soft);
+  font-weight: 650;
+}
+
+.vault-footer-inner a:hover {
+  border-color: var(--simple-coral);
+  color: var(--simple-coral);
+}
+
 .account-stats span,
 .account-note > span,
 .event-list article > span {
@@ -1285,6 +1329,15 @@ body {
 
   .project-detail-cover {
     padding: 12px;
+  }
+
+  .vault-footer-inner {
+    width: min(calc(100% - 32px), 680px);
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 0;
   }
 
   .coop-main {
